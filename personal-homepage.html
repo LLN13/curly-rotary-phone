@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLN - 个人主页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --text-color: #333;
+            --light-text: #666;
+            --bg-color: #f5f7fa;
+            --card-bg: #fff;
+            --border-color: #e0e0e0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+        
+        /* 主容器 */
+        .container {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 20px;
+            gap: 30px;
+        }
+        
+        /* 个人信息头部 */
+        .personal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .personal-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .personal-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        .tag {
+            font-size: 0.8rem;
+            padding: 6px 14px;
+            background-color: #ecf0f1;
+            border-radius: 20px;
+            color: var(--light-text);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* 左侧个人信息栏 */
+        .sidebar {
+            flex: 2;
+            min-width: 300px;
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* 个人信息分组 */
+        .info-group {
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #ecf0f1;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+        
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0 0 20px;
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+        
+        .campus-info p {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        
+        .skills {
+            margin-top: 20px;
+        }
+        
+        .skill-category {
+            margin-bottom: 15px;
+        }
+        
+        .skill-category h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--secondary-color);
+        }
+        
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .skill-item {
+            font-size: 0.8rem;
+            padding: 6px 12px;
+            background-color: #ecf0f1;
+            border-radius: 20px;
+            color: var(--light-text);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-info p {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .contact-info i {
+            color: var(--primary-color);
+        }
+        
+        /* 右侧内容区 */
+        .content {
+            flex: 3;
+            min-width: 300px;
+        }
+        
+        .content-section {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .content-section h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 12px;
+        }
+        
+        .card {
+            background-color: #f9f9f9;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+        
+        .card-date {
+            font-size: 0.9rem;
+            color: var(--light-text);
+            background-color: #ecf0f1;
+            padding: 4px 12px;
+            border-radius: 15px;
+            text-align: right;
+        }
+        
+        .card-content {
+            font-size: 0.95rem;
+            color: var(--text-color);
+        }
+        
+        /* 底部个性化区 */
+        .footer {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            width: 100%;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 8px;
+        }
+        
+        .hobbies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .hobby-item {
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            background-color: #ecf0f1;
+            border-radius: 18px;
+            color: var(--light-text);
+        }
+        
+        .philosophy {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-color);
+            font-style: italic;
+        }
+        
+        .links {
+            margin-top: 15px;
+        }
+        
+        .link-item {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .link-item:hover {
+            text-decoration: underline;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            .sidebar, .content {
+                width: 100%;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 左侧个人信息栏 -->
+        <div class="sidebar">
+            <div class="personal-header">
+                <div class="avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="personal-name">LLN</div>
+                <div class="personal-tags">
+                    <span class="tag">科成软工专业大二</span>
+                    <span class="tag">前端开发学习者</span>
+                    <span class="tag">数据分析爱好者</span>
+                </div>
+            </div>
+            
+            <div class="info-group">
+                <h3 class="section-title">校园背景</h3>
+                <div class="campus-info">
+                    <p><strong>院校：</strong>电子科技大学成都学院计算机学院</p>
+                    <p><strong>专业：</strong>软件工程</p>
+                    <p><strong>年级：</strong>2024级</p>
+                    <p><strong>毕业时间：</strong>预计2028年</p>
+                    <p><strong>学历：</strong>本科</p>
+                </div>
+            </div>
+            
+            <div class="info-group">
+                <h3 class="section-title">专业技能</h3>
+                <div class="skills">
+                    <div class="skill-category">
+                        <h4>技术类</h4>
+                        <div class="skill-list">
+                            <span class="skill-item">Python（熟练）</span>
+                            <span class="skill-item">SQL（了解）</span>
+                            <span class="skill-item">HTML/CSS（基础）</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>非技术类</h4>
+                        <div class="skill-list">
+                            <span class="skill-item">文案写作</span>
+                            <span class="skill-item">PPT制作</span>
+                            <span class="skill-item">英语口语</span>
+                            <span class="skill-item">数据分析</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-group">
+                <h3 class="section-title">核心课程</h3>
+                <div class="skill-list">
+                    <span class="skill-item">数据结构</span>
+                    <span class="skill-item">操作系统</span>
+                    <span class="skill-item">机器学习（90+）</span>
+                </div>
+            </div>
+            
+            <div class="info-group">
+                <h3 class="section-title">联系方式</h3>
+                <div class="contact-info">
+                    <p><i class="fas fa-envelope"></i> 123456789@qq.com</p>
+                    <p><i class="fab fa-github"></i> <a href="#" style="color: var(--text-color); text-decoration: none;">GitHub链接</a></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 右侧内容区 -->
+        <div class="content">
+            <!-- 校园实践 -->
+            <div class="content-section">
+                <h2>校园实践</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">计算机学院学生会宣传部部长</div>
+                        <div class="card-date">2024-2025</div>
+                    </div>
+                    <div class="card-content">
+                        负责学院活动宣传策划与推文排版
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 实习经历 -->
+            <div class="content-section">
+                <h2>实习经历</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">xx公司产品部实习生</div>
+                        <div class="card-date">2025.07-2025.09</div>
+                    </div>
+                    <div class="card-content">
+                        负责用户调研与需求整理
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 项目成果 -->
+            <div class="content-section">
+                <h2>项目成果</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">课程设计：图书管理系统</div>
+                    </div>
+                    <div class="card-content">
+                        完成图书管理系统的设计与实现
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">个人作业：校园二手交易平台原型设计</div>
+                    </div>
+                    <div class="card-content">
+                        工具：Figma | 完成需求分析和页面设计
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 竞赛获奖 -->
+            <div class="content-section">
+                <h2>竞赛获奖</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">四川省大学生程序设计竞赛参与奖</div>
+                        <div class="card-date">2025</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">全国大学生数学建模竞赛省级二等奖</div>
+                        <div class="card-date">2024</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 奖学金/荣誉 -->
+            <div class="content-section">
+                <h2>奖学金/荣誉</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">三好学生</div>
+                        <div class="card-date">2024</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">校级一等奖学金</div>
+                        <div class="card-date">2024-2025</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 证书 -->
+            <div class="content-section">
+                <h2>证书</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">计算机二级（Python）</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 科研相关 -->
+            <div class="content-section">
+                <h2>科研相关</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">参与xx教授课题组 机器学习方向辅助研究</div>
+                        <div class="card-date">2025.03-至今</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 学习计划 -->
+            <div class="content-section">
+                <h2>学习计划</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">正在学习JavaWeb框架</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">计划2027年考取软件设计师证书</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 底部个性化区 -->
+        <div class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>兴趣爱好</h3>
+                    <div class="hobbies">
+                        <span class="hobby-item">编程</span>
+                        <span class="hobby-item">阅读</span>
+                        <span class="hobby-item">摄影</span>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>个人理念</h3>
+                    <div class="philosophy">
+                        在学习中试错，在实践中成长
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>额外链接</h3>
+                    <div class="links">
+                        <a href="#" class="link-item"><i class="fas fa-blog"></i> 博客链接</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
